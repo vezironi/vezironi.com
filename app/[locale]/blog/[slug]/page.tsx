@@ -59,14 +59,14 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
   const html = await renderPostHtml(post.body);
 
   return (
-    <main className="stagger">
+    <main className="stagger flex flex-col gap-4">
       <JsonLd data={blogPostingJsonLd(post, locale, "Vezir Oni")} />
       <article>
         <header className="pb-8">
           <Link href={`/${locale}/blog`} className="font-mono text-xs text-subtle transition-colors hover:text-accent">
             {dict.blog.backToBlog}
           </Link>
-          <h1 className="mt-4 text-xl font-medium tracking-tight text-balance">{post.title}</h1>
+          <h1 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-balance sm:text-4xl">{post.title}</h1>
           {post.excerpt && <p className="mt-3 text-muted text-pretty">{post.excerpt}</p>}
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-subtle">
             <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
