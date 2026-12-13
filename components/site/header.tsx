@@ -26,19 +26,19 @@ export function Header({
   const other = locales.find((l) => l !== locale) ?? locale;
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pb-8 text-[13px] text-muted">
-      <Link href={`/${locale}`} aria-label={dict.nav.home} className="font-notes text-[17px] leading-none text-fg transition-colors hover:text-accent">
-        vezironi
-      </Link>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <NavLinks links={links} />
-        <span aria-hidden className="text-line-dashed">
-          /
-        </span>
+    <>
+      {/* Page controls float in the top-right corner, as on a single-page portfolio. */}
+      <div className="fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-30 flex items-center rounded-full border border-line bg-bg/70 px-1 backdrop-blur">
+        {commandMenu}
         <LocaleLink target={other} label={dict.nav.language} />
         <ThemeSwitch label={dict.nav.theme} />
-        {commandMenu}
       </div>
-    </header>
+      <header className="mb-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-muted sm:mb-16">
+        <Link href={`/${locale}`} aria-label={dict.nav.home} className="font-mono text-sm font-bold tracking-tight text-fg">
+          VO
+        </Link>
+        <NavLinks links={links} />
+      </header>
+    </>
   );
 }

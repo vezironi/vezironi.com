@@ -1,8 +1,9 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { Caveat, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { env } from "@/lib/env";
 import { notFound } from "next/navigation";
+import { FlickerGrid } from "@/components/site/flicker-grid";
 import { Footer } from "@/components/site/footer";
 import { GuncelBantBanner } from "@/components/site/guncel-bant-banner";
 import { Header } from "@/components/site/header";
@@ -14,8 +15,6 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import "../globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin", "latin-ext"] });
-// Handwritten labels; Caveat covers Turkish letters (latin-ext).
-const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin", "latin-ext"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "latin-ext"] });
 
 export function generateStaticParams() {
@@ -58,11 +57,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   };
 
   return (
-    <html lang={locale} className={`${geist.variable} ${caveat.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col overflow-x-clip font-sans text-[14px] leading-relaxed text-pretty">
+    <html lang={locale} className={`${geist.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+      <body className="flex min-h-dvh flex-col overflow-x-clip relative font-sans antialiased">
         <ThemeProvider>
           <GuncelBantBanner />
-          <div className="mx-auto w-full max-w-md flex-1 px-4 pt-14 md:px-0 md:pt-20">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44px] z-0 h-[200px] overflow-hidden [mask-image:linear-gradient(to_bottom,black,transparent)]">
+            <FlickerGrid />
+          </div>
+          <div className="relative z-10 mx-auto w-full max-w-2xl flex-1 px-6 py-12 sm:py-20">
             <Header
               locale={locale}
               dict={dict}

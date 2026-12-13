@@ -5,19 +5,19 @@ import type { Locale } from "@/lib/i18n/config";
 
 export function GalleryStrip({ items, locale }: { items: GalleryItem[]; locale: Locale }) {
   return (
-    <ul className="grid grid-cols-3 gap-1.5">
-      {items.map((item, i) => (
-        <li key={item.id} className={i % 2 ? "rotate-[1.2deg]" : "-rotate-[1.2deg]"}>
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {items.map((item) => (
+        <li key={item.id}>
           <Link
             href={`/${locale}/gallery`}
-            className="group relative block aspect-square overflow-hidden rounded-[6px] bg-grid shadow-[0_2px_6px_rgba(15,23,42,0.12)] ring-1 ring-line transition-transform duration-300 hover:z-10 hover:scale-[1.06] hover:rotate-0"
+            className="group relative block aspect-square overflow-hidden rounded-xl border border-line bg-grid transition-shadow hover:shadow-md"
           >
             <Image
               src={item.imageUrl}
               alt={item.caption ?? ""}
               fill
-              sizes="150px"
-              className="object-cover grayscale-[35%] transition-[filter] duration-300 group-hover:grayscale-0"
+              sizes="(min-width: 640px) 210px, 50vw"
+              className="object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
             />
           </Link>
         </li>

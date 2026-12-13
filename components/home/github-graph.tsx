@@ -81,7 +81,7 @@ export function GitHubGraph({
           )}
         </svg>
       </a>
-      <div className="mt-2 flex items-center justify-between text-[12px] text-subtle">
+      <div className="flex items-center justify-between text-sm text-muted">
         <span>
           <span className="text-fg">{data.total.toLocaleString(locale === "tr" ? "tr-TR" : "en-US")}</span> {labels.total}
         </span>
