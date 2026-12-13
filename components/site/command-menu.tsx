@@ -73,11 +73,11 @@ export function CommandMenu({ locale, dict, items }: { locale: Locale; dict: Dic
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-8 items-center gap-1.5 rounded-md border border-line px-2 text-muted transition-colors hover:border-accent hover:text-fg"
+        className="flex cursor-pointer items-center gap-1 text-subtle transition-colors hover:text-accent"
         aria-label={dict.nav.search}
       >
         <Search className="size-3.5" aria-hidden />
-        <kbd className="hidden font-mono text-[10px] sm:inline">⌘K</kbd>
+        <kbd className="hidden font-mono text-[11px] sm:inline">⌘K</kbd>
       </button>
 
       <dialog

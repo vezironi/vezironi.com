@@ -23,18 +23,18 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   const settings = await getSettings(locale);
 
   return (
-    <main>
+    <main className="stagger">
       <JsonLd data={contactPageJsonLd(dict.meta.contactTitle, locale)} />
-      <div className="px-4 pt-10 pb-6 sm:px-6">
-        <h1 className="text-3xl font-semibold tracking-tight">{dict.contact.heading}</h1>
-        <p className="mt-2 max-w-xl text-sm text-muted">{dict.contact.intro}</p>
+      <div className="pb-6">
+        <h1 className="text-[14px] text-fg">{dict.contact.heading}</h1>
+        <p className="mt-0.5 text-muted">{dict.contact.intro}</p>
       </div>
       <Section title={dict.contact.message}>
         <div className="relative">
           <ContactForm labels={dict.contact} />
         </div>
       </Section>
-      <Section title={dict.contact.orReach.replace(/:$/, "")}>
+      <Section className="mt-8" title={dict.contact.orReach.replace(/:$/, "")}>
         <SocialLinks links={settings.links} />
       </Section>
     </main>
