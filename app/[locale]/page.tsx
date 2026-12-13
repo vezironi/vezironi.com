@@ -4,28 +4,26 @@ import { JsonLd, personJsonLd } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
 import { Experience } from "@/components/home/experience";
-import { GalleryStrip } from "@/components/home/gallery-strip";
-import { GameList } from "@/components/home/game-list";
 import { GitHubGraph } from "@/components/home/github-graph";
-import { Intro } from "@/components/home/intro";
-import { PostList } from "@/components/home/latest-posts";
-import { Packages } from "@/components/home/packages";
-import { Projects } from "@/components/home/projects";
-import { References } from "@/components/home/references";
-import { Stack } from "@/components/home/stack";
 import { DiscordCard } from "@/components/home/status-discord";
 import { SpotifyCard } from "@/components/home/status-spotify";
-import { Section } from "@/components/site/section";
-import { getExperiences, getGallery, getGameProjects, getPackages, getPosts, getProjects, getReferences, getSettings, getStack } from "@/lib/content/queries";
 import { getContributions } from "@/lib/github";
+import { getNpmPackage } from "@/lib/npm";
+import { Intro } from "@/components/home/intro";
+import { PostList } from "@/components/home/latest-posts";
+import { GameProjects } from "@/components/home/game-projects";
+import { Projects } from "@/components/home/projects";
+import { Packages } from "@/components/home/packages";
+import { References } from "@/components/home/references";
+import { Stack } from "@/components/home/stack";
+import { VOFigure } from "@/components/home/vo-figure";
+import { Section } from "@/components/site/section";
+import { getExperiences, getGameProjects, getPackages, getPosts, getProjects, getReferences, getSettings, getStack } from "@/lib/content/queries";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
-import { getNpmPackage } from "@/lib/npm";
 
 /** Game projects shown on the home page; the rest are on /games. */
 const HOME_GAMES = 6;
-/** Photos shown on the home page; the rest are on /gallery. */
-const HOME_PHOTOS = 6;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -41,8 +39,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
-  const t = dict.home;
-  const [settings, projects, games, packages, references, experiences, stack, posts, gallery, contributions] = await Promise.all([
+  const [settings, projects, games, packages, references, experiences, stack, posts, contributions] = await Promise.all([
     getSettings(locale),
     getProjects(locale),
     getGameProjects(locale),
@@ -51,55 +48,54 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     getExperiences(locale),
     getStack(),
     getPosts(locale, { limit: 3 }),
-    getGallery(locale),
     getContributions("vezironi"),
   ]);
   const npm = Object.fromEntries(await Promise.all(packages.map(async (p) => [p.name, await getNpmPackage(p.name)] as const)));
-  const seeAll = (href: string) => (
-    <Link href={href} className="ink text-[13px]">
-      {t.seeAll}
-    </Link>
-  );
 
   return (
-    <main className="stagger space-y-7">
+    <main>
       <JsonLd data={personJsonLd(settings, locale)} />
-      <Intro settings={settings} locale={locale} dict={dict} />
-      <Section id="status" title={t.now}>
-        <div className="space-y-1">
+      <VOFigure caption={dict.figure.caption} note={dict.figure.note} />
+      <Section flush>
+        <Intro settings={settings} />
+      </Section>
+      <Section id="status">
+        <div className="grid gap-3 sm:grid-cols-2">
           <DiscordCard userId={settings.links.discordId} username={settings.links.discord} labels={dict.status} />
           <SpotifyCard labels={dict.status} />
         </div>
       </Section>
-      {experiences.length > 0 && (
-        <Section id="experience" title={t.worked}>
-          <Experience items={experiences} locale={locale} />
-        </Section>
-      )}
-      {projects.length > 0 && (
-        <Section id="projects" title={t.built}>
-          <Projects projects={projects} />
-        </Section>
-      )}
+      <Section id="projects" title={dict.sections.projects} meta={String(projects.length).padStart(2, "0")}>
+        <Projects projects={projects} locale={locale} />
+      </Section>
       {games.length > 0 && (
-        <Section id="games" title={t.games} meta={games.length > HOME_GAMES ? seeAll(`/${locale}/games`) : null}>
-          <GameList games={games.slice(0, HOME_GAMES)} />
+        <Section
+          id="games"
+          title={dict.sections.games}
+          meta={
+            <Link href={`/${locale}/games`} className="transition-colors hover:text-accent">
+              {dict.sections.allGames}
+            </Link>
+          }
+        >
+          <GameProjects games={games.slice(0, HOME_GAMES)} locale={locale} />
         </Section>
       )}
       {packages.length > 0 && (
-        <Section id="packages" title={t.packages}>
+        <Section id="packages" title={dict.sections.packages} meta={String(packages.length).padStart(2, "0")}>
           <Packages packages={packages} npm={npm} locale={locale} labels={dict.packages} />
         </Section>
       )}
-      {references.length > 0 && (
-        <Section id="references" title={t.references}>
-          <References references={references} />
-        </Section>
-      )}
-      <Section id="stack" title={t.stack}>
-        <Stack tech={stack.tech} tools={stack.tools} labels={{ tech: t.tech, tools: t.tools }} />
+      <Section id="references" title={dict.sections.references} meta={String(references.length).padStart(2, "0")}>
+        <References references={references} />
       </Section>
-      <Section id="github" title={t.github} meta={dict.sections.githubMeta}>
+      <Section id="experience" title={dict.sections.experience}>
+        <Experience items={experiences} locale={locale} />
+      </Section>
+      <Section id="stack" title={dict.sections.stack}>
+        <Stack tech={stack.tech} tools={stack.tools} labels={{ tech: dict.sections.tech, tools: dict.sections.tools }} />
+      </Section>
+      <Section id="github" title={dict.sections.github} meta={dict.sections.githubMeta}>
         <GitHubGraph
           data={contributions}
           locale={locale}
@@ -107,12 +103,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           profileUrl={settings.links.github}
         />
       </Section>
-      {gallery.length > 0 && (
-        <Section id="gallery" title={t.gallery} meta={seeAll(`/${locale}/gallery`)}>
-          <GalleryStrip items={gallery.slice(0, HOME_PHOTOS)} locale={locale} />
-        </Section>
-      )}
-      <Section id="blog" title={t.blog} meta={seeAll(`/${locale}/blog`)}>
+      <Section
+        id="blog"
+        title={dict.sections.blog}
+        meta={
+          <Link href={`/${locale}/blog`} className="transition-colors hover:text-accent">
+            {dict.sections.allPosts}
+          </Link>
+        }
+      >
         <PostList posts={posts} locale={locale} empty={dict.blog.empty} />
       </Section>
     </main>

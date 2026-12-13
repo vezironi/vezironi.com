@@ -53,41 +53,65 @@ export function SpotifyCard({ labels }: { labels: { nowPlaying: string; lastPlay
   const duration = data?.durationMs ?? 0;
   const label = data === undefined ? "…" : !data ? labels.notListening : playing ? labels.nowPlaying : labels.lastPlayed;
 
-  return (
-    <div className="space-y-1" aria-busy={data === undefined}>
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="flex shrink-0 items-center gap-1.5">
-          - <span>spotify</span>
-          <SpotifyIcon className={`size-3 self-center ${playing ? "text-[#1db954]" : "text-subtle"}`} />
-          <span className="text-[13px] text-muted">{label.toLocaleLowerCase()}</span>
+  const body = (
+    <>
+      <div className="relative size-14 shrink-0 overflow-hidden rounded-md bg-grid ring-1 ring-line">
+        {data?.albumArt ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={data.albumArt} alt="" width={56} height={56} className="size-full object-cover" />
+        ) : (
+          <SpotifyIcon className="absolute inset-0 m-auto size-6 text-subtle" />
+        )}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-1.5 font-mono text-[10px] tracking-wide text-subtle uppercase">
+          <SpotifyIcon className={`size-3 ${playing ? "text-[#1db954]" : ""}`} />
+          {label}
           {playing && (
-            <span aria-hidden className="flex h-2.5 items-end gap-[2px] self-center">
+            <span aria-hidden className="ml-0.5 flex h-2.5 items-end gap-[2px]">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="w-[2px] animate-pulse bg-[#1db954]" style={{ height: `${50 + i * 25}%`, animationDelay: `${i * 150}ms` }} />
               ))}
             </span>
           )}
         </p>
-        <p className="min-w-0 truncate text-right text-[13px] sm:text-[14px]">
-          {data ? (
-            <a href={data.url} target="_blank" rel="noopener" className="ink">
-              {data.title}
-              <span className="text-muted"> — {data.artists}</span>
-            </a>
-          ) : (
-            <span className="text-muted">—</span>
-          )}
-        </p>
+        {data ? (
+          <>
+            <p className="mt-1 truncate text-sm font-medium">{data.title}</p>
+            <p className="truncate text-xs text-muted">{data.artists}</p>
+          </>
+        ) : data === null ? (
+          <>
+            <p className="mt-1 text-sm font-medium">Spotify</p>
+            <p className="text-xs text-muted">—</p>
+          </>
+        ) : (
+          <>
+            <div className="mt-1.5 h-3.5 w-2/3 rounded bg-grid" />
+            <div className="mt-1.5 h-3 w-1/2 rounded bg-grid" />
+          </>
+        )}
+        {playing && duration > 0 && (
+          <div className="mt-2 flex items-center gap-2 font-mono text-[10px] text-subtle">
+            <span>{format(Math.min(progress, duration))}</span>
+            <span className="h-1 flex-1 overflow-hidden rounded bg-grid">
+              <span className="block h-full bg-accent transition-[width] duration-1000 ease-linear" style={{ width: `${Math.min(100, (progress / duration) * 100)}%` }} />
+            </span>
+            <span>{format(duration)}</span>
+          </div>
+        )}
       </div>
-      {playing && duration > 0 && (
-        <div aria-hidden className="flex items-center gap-2 pl-3 font-mono text-[10px] text-subtle">
-          <span>{format(Math.min(progress, duration))}</span>
-          <span className="h-px flex-1 bg-line">
-            <span className="block h-full bg-accent transition-[width] duration-1000 ease-linear" style={{ width: `${Math.min(100, (progress / duration) * 100)}%` }} />
-          </span>
-          <span>{format(duration)}</span>
-        </div>
-      )}
+    </>
+  );
+
+  const cls = "flex items-center gap-3 rounded-lg border border-line bg-surface p-3";
+  return data ? (
+    <a href={data.url} target="_blank" rel="noopener" className={`${cls} transition-colors hover:border-accent`}>
+      {body}
+    </a>
+  ) : (
+    <div className={cls} aria-busy={data === undefined}>
+      {body}
     </div>
   );
 }

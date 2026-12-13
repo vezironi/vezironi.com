@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { locales, type Locale } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
-import { LocaleLink } from "./locale-link";
+import { LocaleSwitcher } from "./locale-switcher";
+import { MobileNav } from "./mobile-nav";
 import { NavLinks } from "./nav-links";
-import { ThemeSwitch } from "./theme-switch";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Header({
   locale,
@@ -23,21 +24,31 @@ export function Header({
     ...(hasGallery ? [{ href: `/${locale}/gallery`, label: dict.nav.gallery }] : []),
     { href: `/${locale}/contact`, label: dict.nav.contact },
   ];
-  const other = locales.find((l) => l !== locale) ?? locale;
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pb-8 text-[13px] text-muted">
-      <Link href={`/${locale}`} aria-label={dict.nav.home} className="font-notes text-[17px] leading-none text-fg transition-colors hover:text-accent">
-        vezironi
-      </Link>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <NavLinks links={links} />
-        <span aria-hidden className="text-line-dashed">
-          /
-        </span>
-        <LocaleLink target={other} label={dict.nav.language} />
-        <ThemeSwitch label={dict.nav.theme} />
-        {commandMenu}
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 border-x border-line px-4 sm:px-6">
+        <Link href={`/${locale}`} className="font-mono text-sm font-bold tracking-tight" aria-label={dict.nav.home}>
+          VO<span className="text-accent">.</span>
+        </Link>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <div className="hidden sm:block">
+            <NavLinks links={links} />
+          </div>
+          <div className="flex items-center gap-1.5">
+            {commandMenu}
+            <LocaleSwitcher locale={locale} label={dict.nav.language} />
+            <ThemeToggle
+              label={dict.nav.theme}
+              names={{ light: dict.command.light, dark: dict.command.dark, system: dict.command.system }}
+            />
+            <MobileNav
+              links={links}
+              home={{ href: `/${locale}`, label: dict.nav.home }}
+              labels={{ open: dict.nav.openMenu, close: dict.nav.closeMenu }}
+            />
+          </div>
+        </div>
       </div>
     </header>
   );

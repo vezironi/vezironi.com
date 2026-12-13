@@ -21,10 +21,10 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
   const posts = await getPosts(locale);
 
   return (
-    <main className="stagger">
-      <div className="pb-6">
-        <h1 className="text-[14px] text-fg">{dict.meta.blogTitle}</h1>
-        <p className="mt-0.5 text-muted">{dict.meta.blogDescription}</p>
+    <main>
+      <div className="px-4 pt-10 pb-6 sm:px-6">
+        <h1 className="text-3xl font-semibold tracking-tight">{dict.meta.blogTitle}</h1>
+        <p className="mt-2 text-sm text-muted">{dict.meta.blogDescription}</p>
       </div>
       <Section title={dict.sections.blog} meta={String(posts.length).padStart(2, "0")}>
         <PostList posts={posts} locale={locale} empty={dict.blog.empty} />
