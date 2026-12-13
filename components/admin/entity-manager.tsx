@@ -127,7 +127,7 @@ export function EntityManager({
             ) : (
               <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-line bg-surface p-2.5">
                 {imageKey && (
-                  <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded bg-[#111113]">
+                  <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded bg-[#171717]">
                     {item[imageKey] ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={String(item[imageKey])} alt="" className="size-full object-contain" />

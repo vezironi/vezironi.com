@@ -48,7 +48,7 @@ export function Footer({
   ];
 
   return (
-    <footer className="mx-auto w-full max-w-3xl border-x border-t border-dashed border-x-line border-t-line-dashed">
+    <footer className="mx-auto w-full max-w-3xl border-x border-t border-line">
       <div className="grid grid-cols-2 gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1fr] sm:px-6">
         <div className="col-span-2 grid content-start gap-3 sm:col-span-1">
           <Link href={`/${locale}`} className="w-fit font-mono text-lg font-bold tracking-tight" aria-label={dict.nav.home}>
@@ -86,7 +86,7 @@ export function Footer({
         </Column>
       </div>
 
-      <div className="flex flex-col gap-3 border-t border-dashed border-line-dashed px-4 py-4 font-mono text-[11px] text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="flex flex-col gap-3 border-t border-line px-4 py-4 font-mono text-[11px] text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
           © {year} {settings.name}. {dict.footer.rights}
         </p>

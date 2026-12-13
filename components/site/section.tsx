@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
 
-/** A blueprint block: dashed top rule with crosshair ticks and a `// Title` heading. */
+/** A blueprint block: top rule with crosshair ticks and a `// Title` heading. */
 export function Section({
   id,
   title,
@@ -18,7 +18,7 @@ export function Section({
   flush?: boolean;
 }) {
   return (
-    <section id={id} className={clsx("relative border-t border-dashed border-line-dashed", className)}>
+    <section id={id} className={clsx("relative border-t border-line", className)}>
       <span aria-hidden className="pointer-events-none absolute -top-[5px] -left-[5px] hidden font-mono lg:block text-[10px] leading-none text-subtle">+</span>
       <span aria-hidden className="pointer-events-none absolute -top-[5px] -right-[5px] hidden font-mono lg:block text-[10px] leading-none text-subtle">+</span>
       <div className={flush ? undefined : "px-4 py-6 sm:px-6"}>
