@@ -20,7 +20,7 @@ export function LocalTime({ locale, city }: { locale: Locale; city: string }) {
   }, [locale]);
 
   return (
-    <p className="flex items-center gap-1.5 font-mono text-[11px] text-subtle">
+    <p className="flex items-center gap-1.5 text-[12px] text-subtle">
       <span className="relative flex size-1.5">
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
         <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
