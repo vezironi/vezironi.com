@@ -6,13 +6,13 @@ import { buildVO } from "@/lib/vo-geometry";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const BG = "#0a0a0b";
-const FG = "#e7e7ea";
-const MUTED = "#9a9aa2";
-const SUBTLE = "#6b6b73";
-const ACCENT = "#a3e635";
-const GRID = "#18181b";
-const LINE = "#2a2a2f";
+const BG = "#171717";
+const FG = "#fafafa";
+const MUTED = "#a3a3a3";
+const SUBTLE = "#737373";
+const ACCENT = "#fafafa";
+const GRID = "#1e1e1e";
+const LINE = "#303030";
 
 const [jakartaRegular, jakartaBold] = await Promise.all(
   ["Regular", "Bold"].map((w) => readFile(join(process.cwd(), `assets/fonts/PlusJakartaSans-${w}.ttf`))),

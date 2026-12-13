@@ -28,7 +28,7 @@ export function Projects({ projects, locale }: { projects: Project[]; locale: Lo
             rel="noopener"
             className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-accent"
           >
-            <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-[#111113]">
+            <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-[#171717]">
               <Image
                 src={p.screenshotUrl}
                 alt={SCREENSHOT_ALT[locale](p.name)}

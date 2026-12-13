@@ -16,7 +16,7 @@ export function GameProjects({ games, locale, priority = false }: { games: GameP
           key={g.id}
           className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-accent"
         >
-          <div className="relative aspect-video overflow-hidden border-b border-line bg-[#111113]">
+          <div className="relative aspect-video overflow-hidden border-b border-line bg-[#171717]">
             {g.thumbnailUrl && (
               <Image
                 src={g.thumbnailUrl}

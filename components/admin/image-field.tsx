@@ -38,7 +38,7 @@ export function ImageField({
 
   return (
     <div className="flex items-start gap-3">
-      <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-md border border-line bg-[#111113]">
+      <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-md border border-line bg-[#171717]">
         {value ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={value} alt="" className="size-full object-contain" />

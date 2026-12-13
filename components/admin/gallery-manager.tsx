@@ -140,7 +140,7 @@ function GalleryCard({ item, onChanged }: { item: GalleryAdminItem; onChanged: (
   return (
     <div className={`overflow-hidden rounded-lg border border-line bg-surface ${deleting ? "opacity-50" : ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={item.imageUrl} alt="" width={item.width} height={item.height} className="aspect-4/3 w-full bg-[#111113] object-cover" />
+      <img src={item.imageUrl} alt="" width={item.width} height={item.height} className="aspect-4/3 w-full bg-[#171717] object-cover" />
       {/* onSubmit instead of action={…}: React resets uncontrolled forms after an action, which would flash the old values. */}
       <form
         onSubmit={(e) => {
