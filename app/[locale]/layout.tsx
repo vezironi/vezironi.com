@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { Caveat, Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { env } from "@/lib/env";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/site/footer";
@@ -13,9 +13,7 @@ import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import "../globals.css";
 
-const geist = Geist({ variable: "--font-geist", subsets: ["latin", "latin-ext"] });
-// Handwritten labels; Caveat covers Turkish letters (latin-ext).
-const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin", "latin-ext"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin", "latin-ext"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "latin-ext"] });
 
 export function generateStaticParams() {
@@ -58,19 +56,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   };
 
   return (
-    <html lang={locale} className={`${geist.variable} ${caveat.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col overflow-x-clip font-sans text-[14px] leading-relaxed text-pretty">
+    <html lang={locale} className={`${jakarta.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+      <body className="flex min-h-dvh flex-col overflow-x-clip font-sans">
         <ThemeProvider>
           <GuncelBantBanner />
-          <div className="mx-auto w-full max-w-md flex-1 px-4 pt-14 md:px-0 md:pt-20">
-            <Header
-              locale={locale}
-              dict={dict}
-              hasGallery={gallery.length > 0}
-              commandMenu={<CommandMenu locale={locale} dict={dict} items={commandItems} />}
-            />
-            {children}
-          </div>
+          <Header
+            locale={locale}
+            dict={dict}
+            hasGallery={gallery.length > 0}
+            commandMenu={<CommandMenu locale={locale} dict={dict} items={commandItems} />}
+          />
+          <div className="mx-auto w-full max-w-3xl flex-1 border-x border-line">{children}</div>
           <Footer settings={settings} dict={dict} locale={locale} year={year} hasGallery={gallery.length > 0} />
         </ThemeProvider>
         {/* The analytics script is served by Vercel only; skip it elsewhere to avoid a 404. */}

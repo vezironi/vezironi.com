@@ -31,13 +31,13 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/galle
   const dates = Object.fromEntries(items.filter((i) => i.takenAt).map((i) => [i.id, formatDate(i.takenAt!, locale)]));
 
   return (
-    <main className="stagger">
+    <main>
       {items.length > 0 && (
         <JsonLd data={galleryJsonLd(dict.meta.galleryTitle, locale, items.map((i) => ({ url: i.imageUrl, caption: i.caption })))} />
       )}
-      <div className="pb-6">
-        <h1 className="text-[14px] text-fg">{dict.meta.galleryTitle}</h1>
-        <p className="mt-0.5 text-muted">{dict.meta.galleryDescription}</p>
+      <div className="px-4 pt-10 pb-6 sm:px-6">
+        <h1 className="text-3xl font-semibold tracking-tight">{dict.meta.galleryTitle}</h1>
+        <p className="mt-2 text-sm text-muted">{dict.meta.galleryDescription}</p>
       </div>
       <Section title={dict.meta.galleryTitle} meta={String(items.length).padStart(2, "0")}>
         {items.length === 0 ? (

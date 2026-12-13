@@ -4,20 +4,17 @@ import { formatDate } from "@/lib/format";
 import type { Locale } from "@/lib/i18n/config";
 
 export function PostList({ posts, locale, empty }: { posts: PostSummary[]; locale: Locale; empty: string }) {
-  if (posts.length === 0) return <p className="text-subtle">{empty}</p>;
+  if (posts.length === 0) return <p className="text-sm text-subtle">{empty}</p>;
   return (
-    <ul className="space-y-1">
+    <ul className="divide-y divide-line">
       {posts.map((post) => (
-        <li key={post.slug} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <p className="min-w-0">
-            -{" "}
-            <Link href={`/${locale}/blog/${post.slug}`} className="ink">
-              {post.title}
-            </Link>
-          </p>
-          <time dateTime={post.publishedAt} className="shrink-0 pl-3 text-[13px] text-muted sm:pl-0">
-            {formatDate(post.publishedAt, locale)}
-          </time>
+        <li key={post.slug}>
+          <Link href={`/${locale}/blog/${post.slug}`} className="group flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <span className="text-sm transition-colors group-hover:text-accent">{post.title}</span>
+            <time dateTime={post.publishedAt} className="shrink-0 font-mono text-[11px] text-subtle">
+              {formatDate(post.publishedAt, locale)}
+            </time>
+          </Link>
         </li>
       ))}
     </ul>

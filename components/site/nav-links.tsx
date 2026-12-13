@@ -10,7 +10,7 @@ export function isActivePath(pathname: string, href: string): boolean {
 export function NavLinks({ links }: { links: { href: string; label: string }[] }) {
   const pathname = usePathname();
   return (
-    <nav className="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <nav className="flex items-center gap-3 text-sm sm:gap-4">
       {links.map((l) => {
         const active = isActivePath(pathname, l.href);
         return (
@@ -18,9 +18,14 @@ export function NavLinks({ links }: { links: { href: string; label: string }[] }
             key={l.href}
             href={l.href}
             aria-current={active ? "page" : undefined}
-            className={`underline-offset-4 transition-colors hover:text-accent hover:underline ${active ? "text-fg underline decoration-accent" : ""}`}
+            className={`relative flex h-14 items-center transition-colors ${active ? "text-fg" : "text-muted hover:text-fg"}`}
           >
-            {l.label.toLocaleLowerCase()}
+            {l.label}
+            {/* Sits on the header's bottom border. */}
+            <span
+              aria-hidden
+              className={`absolute inset-x-0 -bottom-px h-px bg-accent transition-opacity ${active ? "opacity-100" : "opacity-0"}`}
+            />
           </Link>
         );
       })}
