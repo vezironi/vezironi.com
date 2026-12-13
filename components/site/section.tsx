@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
 
+/** A v3 block: a small handwritten label above plain content. */
 export function Section({
   id,
   title,
@@ -13,15 +14,15 @@ export function Section({
   meta?: ReactNode;
   children: ReactNode;
   className?: string;
-  /** Kept for older call sites; sections have no padding of their own. */
+  /** Kept for older call sites; v3 sections have no padding of their own. */
   flush?: boolean;
 }) {
   return (
-    <section id={id} className={clsx("flex scroll-mt-8 flex-col gap-y-4", className)}>
+    <section id={id} className={clsx("scroll-mt-24 space-y-2", className)}>
       {title && (
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-xl font-bold">{title}</h2>
-          {meta != null && <span className="text-sm text-muted">{meta}</span>}
+          <h2 className="font-notes text-[16px] leading-none text-muted">{title}</h2>
+          {meta != null && <span className="text-[13px] text-subtle">{meta}</span>}
         </div>
       )}
       {children}

@@ -15,11 +15,11 @@ export function Footer({
   hasGallery?: boolean;
 }) {
   return (
-    <footer className="relative z-10 mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 pt-6 pb-12 text-xs text-muted">
+    <footer className="mx-auto mt-14 flex w-full max-w-md flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-dashed border-line-dashed px-4 pt-5 pb-10 text-[12px] text-subtle md:px-0">
       <p>
         © {year} {settings.name}
       </p>
-      <p>{dict.footer.builtWith}</p>
+      <p className="font-notes text-[15px] leading-none">{dict.footer.builtWith}</p>
       <BackToTop label={dict.footer.backToTop} />
     </footer>
   );

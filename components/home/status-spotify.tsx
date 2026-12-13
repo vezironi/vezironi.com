@@ -53,53 +53,41 @@ export function SpotifyCard({ labels }: { labels: { nowPlaying: string; lastPlay
   const duration = data?.durationMs ?? 0;
   const label = data === undefined ? "…" : !data ? labels.notListening : playing ? labels.nowPlaying : labels.lastPlayed;
 
-  const body = (
-    <>
-      <span className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-grid shadow-md">
-        {data?.albumArt ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={data.albumArt} alt="" width={48} height={48} className="size-full object-cover" />
-        ) : (
-          <SpotifyIcon className="size-6 text-[#1db954]" />
-        )}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-2 text-[10px] font-medium text-muted">
-          <span className="inline-flex items-center gap-1 rounded-full border border-line/60 bg-grid px-1.5 py-px">
-            <SpotifyIcon className={`size-2.5 ${playing ? "text-[#1db954]" : ""}`} />
-            {label}
-          </span>
+  return (
+    <div className="space-y-1" aria-busy={data === undefined}>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="flex shrink-0 items-center gap-1.5">
+          - <span>spotify</span>
+          <SpotifyIcon className={`size-3 self-center ${playing ? "text-[#1db954]" : "text-subtle"}`} />
+          <span className="text-[13px] text-muted">{label.toLocaleLowerCase()}</span>
           {playing && (
-            <span aria-hidden className="flex h-2.5 items-end gap-[2px]">
+            <span aria-hidden className="flex h-2.5 items-end gap-[2px] self-center">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="w-[2px] animate-pulse bg-[#1db954]" style={{ height: `${50 + i * 25}%`, animationDelay: `${i * 150}ms` }} />
               ))}
             </span>
           )}
-        </span>
-        <span className="mt-0.5 block truncate text-sm font-semibold">{data ? data.title : "Spotify"}</span>
-        <span className="block truncate text-xs text-muted">{data ? data.artists : "—"}</span>
-        {playing && duration > 0 && (
-          <span aria-hidden className="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-muted">
-            {format(Math.min(progress, duration))}
-            <span className="h-1 flex-1 overflow-hidden rounded-full bg-grid">
-              <span className="block h-full bg-[#1db954] transition-[width] duration-1000 ease-linear" style={{ width: `${Math.min(100, (progress / duration) * 100)}%` }} />
-            </span>
-            {format(duration)}
+        </p>
+        <p className="min-w-0 truncate text-right text-[13px] sm:text-[14px]">
+          {data ? (
+            <a href={data.url} target="_blank" rel="noopener" className="ink">
+              {data.title}
+              <span className="text-muted"> — {data.artists}</span>
+            </a>
+          ) : (
+            <span className="text-muted">—</span>
+          )}
+        </p>
+      </div>
+      {playing && duration > 0 && (
+        <div aria-hidden className="flex items-center gap-2 pl-3 font-mono text-[10px] text-subtle">
+          <span>{format(Math.min(progress, duration))}</span>
+          <span className="h-px flex-1 bg-line">
+            <span className="block h-full bg-accent transition-[width] duration-1000 ease-linear" style={{ width: `${Math.min(100, (progress / duration) * 100)}%` }} />
           </span>
-        )}
-      </span>
-    </>
-  );
-
-  const cls = "flex items-center gap-3 rounded-xl border border-line bg-surface p-3";
-  return data ? (
-    <a href={data.url} target="_blank" rel="noopener" className={`${cls} transition-shadow hover:shadow-md`}>
-      {body}
-    </a>
-  ) : (
-    <div className={cls} aria-busy={data === undefined}>
-      {body}
+          <span>{format(duration)}</span>
+        </div>
+      )}
     </div>
   );
 }

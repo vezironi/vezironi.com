@@ -14,7 +14,7 @@ export function LocaleLink({ target, label }: { target: Locale; label: string })
       lang={target}
       aria-label={`${label}: ${target.toUpperCase()}`}
       onClick={() => rememberLocale(target)}
-      className="flex size-10 items-center justify-center rounded-full font-mono text-[12px] text-muted uppercase transition-colors hover:text-fg"
+      className="font-mono text-[11px] text-subtle uppercase transition-colors hover:text-accent"
     >
       {target}
     </a>

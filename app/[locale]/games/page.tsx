@@ -28,10 +28,10 @@ export default async function GamesPage({ params }: PageProps<"/[locale]/games">
   const games = await getGameProjects(locale);
 
   return (
-    <main className="stagger flex flex-col gap-4">
-      <div className="pb-10">
-        <h1 className="text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">{dict.meta.gamesTitle}</h1>
-        <p className="mt-2 text-muted md:text-lg">{dict.meta.gamesDescription}</p>
+    <main className="stagger">
+      <div className="pb-6">
+        <h1 className="text-[14px] text-fg">{dict.meta.gamesTitle}</h1>
+        <p className="mt-0.5 text-muted">{dict.meta.gamesDescription}</p>
       </div>
       <Section title={dict.sections.games} meta={String(games.length).padStart(2, "0")}>
         {games.length === 0 ? (

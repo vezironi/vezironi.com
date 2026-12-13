@@ -2,33 +2,33 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* v3 tokens — light (neutral) */
+/* v3 tokens — light (paper white, ink blue accent) */
 :root {
   --bg: #ffffff;
   --fg: #0a0a0a;
-  --muted: #737373;
-  --subtle: #a1a1a1;
-  --surface: #ffffff;
+  --muted: #525252;
+  --subtle: #737373;
+  --surface: #fafafa;
   --line: #e5e5e5;
   --line-dashed: #d4d4d4;
-  --grid: #f5f5f5;
-  --accent: #3b82f6;
+  --grid: #f4f4f5;
+  --accent: #1e3a8a;
   --accent-soft: #dbeafe;
   --accent-shadow: #bfdbfe;
   color-scheme: light;
 }
 
-/* v3 tokens — dark (pure black) */
+/* v3 tokens — dark */
 .dark {
-  --bg: #000000;
-  --fg: #fafafa;
-  --muted: #a1a1a1;
-  --subtle: #737373;
-  --surface: #0a0a0a;
-  --line: #1f1f1f;
-  --line-dashed: #2e2e2e;
-  --grid: #262626;
-  --accent: #60a5fa;
+  --bg: #0c0c0e;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --subtle: #71717a;
+  --surface: #141417;
+  --line: #27272a;
+  --line-dashed: #3f3f46;
+  --grid: #18181b;
+  --accent: #93c5fd;
   --accent-soft: #172554;
   --accent-shadow: #1e3a8a;
   color-scheme: dark;
@@ -48,6 +48,7 @@
   --color-accent-shadow: var(--accent-shadow);
   --font-sans: var(--font-geist, var(--font-jakarta)), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-notes: var(--font-caveat), cursive;
 }
 
 body {
@@ -56,78 +57,67 @@ body {
 }
 
 ::selection {
-  background: var(--fg);
+  background: var(--accent);
   color: var(--bg);
 }
 
 @layer components {
-  /* Square icon button and pill button used in the hero. */
-  .btn-icon {
-    display: flex;
-    width: 2.25rem;
-    height: 2.25rem;
+  /* Underlined inline link: the main interactive element of the v3 layout. */
+  .ink {
+    color: var(--fg);
+    text-decoration-line: underline;
+    text-decoration-color: var(--line-dashed);
+    text-underline-offset: 4px;
+    transition: color 150ms, text-decoration-color 150ms;
+  }
+  .ink:hover,
+  .ink:focus-visible {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Small gradient letter badge, used in front of projects. */
+  .badge {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: 0.5rem;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--muted);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
-    transition: background-color 200ms, color 200ms;
-  }
-  .btn-icon:hover { background: var(--grid); color: var(--fg); }
-
-  /* Small grey tag (tech names, topics). */
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 0.25rem;
-    border: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
-    background: var(--grid);
-    padding: 1px 6px;
+    border-radius: 5px;
     font-size: 10px;
-    font-weight: 500;
-    color: var(--fg);
+    font-weight: 600;
+    line-height: 1;
+    color: #fff;
+    user-select: none;
+    text-shadow: 0 1px 1px rgb(0 0 0 / 0.28);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -1.5px 0 rgb(0 0 0 / 0.28), 0 2px 4px rgb(0 0 0 / 0.16);
   }
-
-  /* Icon + label chip (skills, references). */
-  .chip {
-    display: flex;
-    height: 2rem;
-    width: fit-content;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 0.75rem;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    padding: 0 1rem;
-    font-size: 14px;
-    font-weight: 500;
-    box-shadow: 0 0 0 2px color-mix(in oklab, var(--line) 20%, transparent);
-    transition: background-color 200ms;
-  }
-  a.chip:hover, .chip:hover { background: color-mix(in oklab, var(--grid) 60%, transparent); }
 }
 
-/* Children blur in one after another on first paint. */
-@keyframes blur-in {
-  from { opacity: 0; filter: blur(6px); transform: translateY(-6px); }
-  to { opacity: 1; filter: none; transform: none; }
+/* Children fade up one after another on first paint. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
-.stagger > * { animation: blur-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.stagger > :nth-child(2) { animation-delay: 80ms; }
-.stagger > :nth-child(3) { animation-delay: 160ms; }
-.stagger > :nth-child(4) { animation-delay: 240ms; }
-.stagger > :nth-child(5) { animation-delay: 320ms; }
-.stagger > :nth-child(6) { animation-delay: 400ms; }
-.stagger > :nth-child(n + 7) { animation-delay: 480ms; }
+.stagger > * { animation: rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.stagger > :nth-child(2) { animation-delay: 60ms; }
+.stagger > :nth-child(3) { animation-delay: 120ms; }
+.stagger > :nth-child(4) { animation-delay: 180ms; }
+.stagger > :nth-child(5) { animation-delay: 240ms; }
+.stagger > :nth-child(6) { animation-delay: 300ms; }
+.stagger > :nth-child(7) { animation-delay: 360ms; }
+.stagger > :nth-child(8) { animation-delay: 420ms; }
+.stagger > :nth-child(9) { animation-delay: 480ms; }
+.stagger > :nth-child(n + 10) { animation-delay: 540ms; }
+
 @media (prefers-reduced-motion: reduce) {
   .stagger > * { animation: none; }
 }
 
 /* Blog post typography */
 .prose-blueprint {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.75;
   color: var(--muted);
 }
