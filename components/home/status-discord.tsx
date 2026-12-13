@@ -81,28 +81,16 @@ export function DiscordCard({
   const status = presence?.status ?? "offline";
 
   return (
-    <a
-      href={`https://discord.com/users/${userId}`}
-      target="_blank"
-      rel="noopener"
-      className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 transition-shadow hover:shadow-md"
-      aria-busy={presence === undefined}
-    >
-      <span className="relative flex size-12 shrink-0 items-center justify-center rounded-[10px] border border-line bg-[#5865f2] text-white shadow-md">
-        <svg viewBox="0 0 24 24" fill="currentColor" className="size-6" aria-hidden>
-          <path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z" />
-        </svg>
-        <span className={`absolute -right-1 -bottom-1 size-3.5 rounded-full border-2 border-surface ${DOT[status]}`} aria-hidden />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-2 text-sm font-semibold">
-          {username}
-          <span className="inline-flex items-center rounded-full border border-line/60 bg-grid px-1.5 py-px text-[10px] font-medium text-muted">
-            {presence ? labels[status] : "…"}
-          </span>
-        </span>
-        <span className="block truncate text-xs text-muted">{presence?.activity ?? labels.noActivity}</span>
-      </span>
-    </a>
+    <div className="flex items-baseline justify-between gap-3" aria-busy={presence === undefined}>
+      <p className="flex shrink-0 items-center gap-1.5">
+        -{" "}
+        <a href={`https://discord.com/users/${userId}`} target="_blank" rel="noopener" className="ink" title={username}>
+          discord
+        </a>
+        <span aria-hidden className={`size-2 rounded-full ${DOT[status]}`} />
+        <span className="text-[13px] text-muted">{presence ? labels[status].toLocaleLowerCase() : "…"}</span>
+      </p>
+      <p className="min-w-0 truncate text-right text-[13px] text-muted sm:text-[14px]">{presence?.activity ?? labels.noActivity}</p>
+    </div>
   );
 }
